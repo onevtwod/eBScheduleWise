@@ -1,0 +1,8 @@
+{
+  "base_score": 120,
+  "early_morning_penalty": 5,
+  "three_day_bonus": 80,
+  "four_day_bonus": 40,
+  "gap_penalty_per_hour": 8,
+  "late_evening_penalty": 30
+}

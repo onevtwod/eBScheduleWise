@@ -1,0 +1,25 @@
+COMP1001 Computer Science Fundamentals LEC01 Monday 09:00-11:00 LT1
+COMP1001 Computer Science Fundamentals LEC01 Wednesday 09:00-11:00 LT1
+COMP1001 Computer Science Fundamentals TUT01 Friday 10:00-11:00 TR1
+COMP1001 Computer Science Fundamentals LEC02 Monday 14:00-16:00 LT2
+COMP1001 Computer Science Fundamentals LEC02 Wednesday 14:00-16:00 LT2
+COMP1001 Computer Science Fundamentals TUT02 Friday 15:00-16:00 TR2
+MATH1101 Calculus I LEC01 Tuesday 10:00-12:00 LT3
+MATH1101 Calculus I LEC01 Thursday 10:00-12:00 LT3
+MATH1101 Calculus I TUT01 Friday 11:00-12:00 TR3
+MATH1101 Calculus I LEC02 Tuesday 15:00-17:00 LT4
+MATH1101 Calculus I LEC02 Thursday 15:00-17:00 LT4
+MATH1101 Calculus I TUT02 Friday 16:00-17:00 TR4
+PHYS1201 Physics I LAB01 Monday 14:00-17:00 LAB1
+PHYS1201 Physics I LAB02 Tuesday 14:00-17:00 LAB2
+PHYS1201 Physics I LAB03 Wednesday 14:00-17:00 LAB3
+ENG1301 English Composition SEC01 Monday 11:00-12:00 CR1
+ENG1301 English Composition SEC01 Wednesday 11:00-12:00 CR1
+ENG1301 English Composition SEC02 Tuesday 13:00-14:00 CR2
+ENG1301 English Composition SEC02 Thursday 13:00-14:00 CR2
+BIO1401 Biology I LEC01 Monday 13:00-15:00 SH1
+BIO1401 Biology I LEC01 Wednesday 13:00-15:00 SH1
+BIO1401 Biology I LAB01 Tuesday 09:00-12:00 BIOLAB1
+BIO1401 Biology I LEC02 Tuesday 16:00-18:00 SH2
+BIO1401 Biology I LEC02 Thursday 16:00-18:00 SH2
+BIO1401 Biology I LAB02 Friday 09:00-12:00 BIOLAB2

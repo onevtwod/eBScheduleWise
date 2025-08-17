@@ -1,0 +1,60 @@
+=== TIMETABLE OPTIMIZATION RESULTS ===
+
+Total combinations evaluated: 4
+Valid timetables found: 4
+Invalid combinations: 0
+Success rate: 100.0%
+
+TOP 4 RECOMMENDATIONS:
+
+--- Recommendation #1 (Score: 120) ---
+Days used: Monday, Thursday, Tuesday, Wednesday
+Total hours: 8.0
+Subjects: ENGL101, LMPU3192
+
+  Monday:
+    16:00-18:00 ENGL101 (A01) - Room
+  Thursday:
+    16:00-18:00 LMPU3192 (FCI2) - LabB
+  Tuesday:
+    10:00-12:00 LMPU3192 (FCI2) - LabB
+  Wednesday:
+    16:00-18:00 ENGL101 (A01) - Room
+
+--- Recommendation #2 (Score: 95) ---
+Days used: Monday, Thursday, Tuesday, Wednesday
+Total hours: 8.0
+Subjects: ENGL101, LMPU3192
+
+  Monday:
+    08:00-10:00 LMPU3192 (FCI1) - LabA
+  Thursday:
+    12:00-14:00 ENGL101 (B01) - Room
+  Tuesday:
+    12:00-14:00 ENGL101 (B01) - Room
+  Wednesday:
+    14:00-16:00 LMPU3192 (FCI1) - LabA
+
+--- Recommendation #3 (Score: 90) ---
+Days used: Thursday, Tuesday
+Total hours: 8.0
+Subjects: ENGL101, LMPU3192
+
+  Thursday:
+    12:00-14:00 ENGL101 (B01) - Room
+    16:00-18:00 LMPU3192 (FCI2) - LabB
+  Tuesday:
+    10:00-12:00 LMPU3192 (FCI2) - LabB
+    12:00-14:00 ENGL101 (B01) - Room
+
+--- Recommendation #4 (Score: 45) ---
+Days used: Monday, Wednesday
+Total hours: 8.0
+Subjects: ENGL101, LMPU3192
+
+  Monday:
+    08:00-10:00 LMPU3192 (FCI1) - LabA
+    16:00-18:00 ENGL101 (A01) - Room
+  Wednesday:
+    14:00-16:00 LMPU3192 (FCI1) - LabA
+    16:00-18:00 ENGL101 (A01) - Room

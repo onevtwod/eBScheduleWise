@@ -1,0 +1,229 @@
+{
+  "total_combinations": 4,
+  "invalid_combinations": 0,
+  "valid_timetables_count": 4,
+  "success_rate": 100.0,
+  "best_score": 140,
+  "worst_score": 45,
+  "average_score": 100.0,
+  "top_recommendations_count": 4,
+  "top_recommendations": [
+    {
+      "score": 140,
+      "days_used": [
+        "Monday",
+        "Wednesday",
+        "Friday"
+      ],
+      "total_hours": 8.0,
+      "subjects": [
+        "MATH2001",
+        "CS101"
+      ],
+      "total_classes": 4,
+      "early_morning_classes": 0,
+      "late_evening_classes": 0,
+      "classes": [
+        {
+          "subject_code": "MATH2001",
+          "subject_name": "Calculus",
+          "section": "A01",
+          "day": "Monday",
+          "start_time": "10:00",
+          "end_time": "12:00",
+          "venue": "Room"
+        },
+        {
+          "subject_code": "MATH2001",
+          "subject_name": "Calculus",
+          "section": "A01",
+          "day": "Wednesday",
+          "start_time": "10:00",
+          "end_time": "12:00",
+          "venue": "Room"
+        },
+        {
+          "subject_code": "CS101",
+          "subject_name": "Programming",
+          "section": "SEC1",
+          "day": "Monday",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "venue": "LabC"
+        },
+        {
+          "subject_code": "CS101",
+          "subject_name": "Programming",
+          "section": "SEC1",
+          "day": "Friday",
+          "start_time": "10:00",
+          "end_time": "12:00",
+          "venue": "LabC"
+        }
+      ]
+    },
+    {
+      "score": 120,
+      "days_used": [
+        "Monday",
+        "Thursday",
+        "Tuesday",
+        "Friday"
+      ],
+      "total_hours": 8.0,
+      "subjects": [
+        "MATH2001",
+        "CS101"
+      ],
+      "total_classes": 4,
+      "early_morning_classes": 0,
+      "late_evening_classes": 0,
+      "classes": [
+        {
+          "subject_code": "MATH2001",
+          "subject_name": "Calculus",
+          "section": "A02",
+          "day": "Tuesday",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "venue": "Room"
+        },
+        {
+          "subject_code": "MATH2001",
+          "subject_name": "Calculus",
+          "section": "A02",
+          "day": "Thursday",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "venue": "Room"
+        },
+        {
+          "subject_code": "CS101",
+          "subject_name": "Programming",
+          "section": "SEC1",
+          "day": "Monday",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "venue": "LabC"
+        },
+        {
+          "subject_code": "CS101",
+          "subject_name": "Programming",
+          "section": "SEC1",
+          "day": "Friday",
+          "start_time": "10:00",
+          "end_time": "12:00",
+          "venue": "LabC"
+        }
+      ]
+    },
+    {
+      "score": 95,
+      "days_used": [
+        "Monday",
+        "Wednesday",
+        "Thursday",
+        "Tuesday"
+      ],
+      "total_hours": 8.0,
+      "subjects": [
+        "MATH2001",
+        "CS101"
+      ],
+      "total_classes": 4,
+      "early_morning_classes": 1,
+      "late_evening_classes": 0,
+      "classes": [
+        {
+          "subject_code": "MATH2001",
+          "subject_name": "Calculus",
+          "section": "A01",
+          "day": "Monday",
+          "start_time": "10:00",
+          "end_time": "12:00",
+          "venue": "Room"
+        },
+        {
+          "subject_code": "MATH2001",
+          "subject_name": "Calculus",
+          "section": "A01",
+          "day": "Wednesday",
+          "start_time": "10:00",
+          "end_time": "12:00",
+          "venue": "Room"
+        },
+        {
+          "subject_code": "CS101",
+          "subject_name": "Programming",
+          "section": "SEC2",
+          "day": "Tuesday",
+          "start_time": "08:00",
+          "end_time": "10:00",
+          "venue": "LabD"
+        },
+        {
+          "subject_code": "CS101",
+          "subject_name": "Programming",
+          "section": "SEC2",
+          "day": "Thursday",
+          "start_time": "10:00",
+          "end_time": "12:00",
+          "venue": "LabD"
+        }
+      ]
+    },
+    {
+      "score": 45,
+      "days_used": [
+        "Thursday",
+        "Tuesday"
+      ],
+      "total_hours": 8.0,
+      "subjects": [
+        "MATH2001",
+        "CS101"
+      ],
+      "total_classes": 4,
+      "early_morning_classes": 1,
+      "late_evening_classes": 0,
+      "classes": [
+        {
+          "subject_code": "MATH2001",
+          "subject_name": "Calculus",
+          "section": "A02",
+          "day": "Tuesday",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "venue": "Room"
+        },
+        {
+          "subject_code": "MATH2001",
+          "subject_name": "Calculus",
+          "section": "A02",
+          "day": "Thursday",
+          "start_time": "14:00",
+          "end_time": "16:00",
+          "venue": "Room"
+        },
+        {
+          "subject_code": "CS101",
+          "subject_name": "Programming",
+          "section": "SEC2",
+          "day": "Tuesday",
+          "start_time": "08:00",
+          "end_time": "10:00",
+          "venue": "LabD"
+        },
+        {
+          "subject_code": "CS101",
+          "subject_name": "Programming",
+          "section": "SEC2",
+          "day": "Thursday",
+          "start_time": "10:00",
+          "end_time": "12:00",
+          "venue": "LabD"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{% extends "base.html" %}
+
+{% block title %}Optimize Schedule - Timetable Optimizer{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <!-- Page Header -->
+        <div class="text-center mb-4">
+            <h2>
+                <i class="fas fa-cogs text-primary me-2"></i>
+                Optimize Your Timetable
+            </h2>
+            <p class="text-muted">
+                Select subjects and customize preferences to generate optimal schedules.
+            </p>
+        </div>
+
+        <form method="POST">
+            {{ form.hidden_tag() }}
+            
+            <div class="row">
+                <!-- Subject Selection -->
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0">
+                                <i class="fas fa-list me-2"></i>
+                                Subject Selection
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label for="{{ form.subjects.id }}" class="form-label">
+                                    <strong>Select Subjects to Include</strong>
+                                </label>
+                                <div class="border rounded p-3" style="max-height: 300px; overflow-y: auto;">
+                                    {% for value, label in form.subjects.choices %}
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" 
+                                                   name="subjects" value="{{ value }}" id="subject_{{ value }}">
+                                            <label class="form-check-label" for="subject_{{ value }}">
+                                                {{ label }}
+                                            </label>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                                {% if form.subjects.errors %}
+                                    <div class="text-danger mt-2">
+                                        {% for error in form.subjects.errors %}
+                                            <small>{{ error }}</small><br>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                                <div class="form-text">
+                                    Select the subjects you want to include in your timetable.
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="{{ form.top_n.id }}" class="form-label">
+                                    <strong>Number of Recommendations</strong>
+                                </label>
+                                {{ form.top_n(class="form-control") }}
+                                {% if form.top_n.errors %}
+                                    <div class="text-danger mt-2">
+                                        {% for error in form.top_n.errors %}
+                                            <small>{{ error }}</small><br>
+                                        {% endfor %}
+                                    </div>
+                                {% endif %}
+                                <div class="form-text">
+                                    How many top recommendations to generate (1-20).
+                                </div>
+                            </div>
+
+                            <!-- Quick Actions -->
+                            <div class="d-flex gap-2 mb-3">
+                                <button type="button" class="btn btn-outline-primary btn-sm" onclick="selectAllSubjects()">
+                                    <i class="fas fa-check-double me-1"></i>Select All
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="clearAllSubjects()">
+                                    <i class="fas fa-times me-1"></i>Clear All
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preferences -->
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4 class="mb-0">
+                                <i class="fas fa-sliders-h me-2"></i>
+                                Optimization Preferences
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="preference-section">
+                                <h6 class="text-primary">
+                                    <i class="fas fa-star me-2"></i>
+                                    Base Settings
+                                </h6>
+                                
+                                <div class="mb-3">
+                                    <label for="{{ form.base_score.id }}" class="form-label">
+                                        Base Score
+                                    </label>
+                                    {{ form.base_score(class="form-control") }}
+                                    <div class="form-text">Starting score for all timetables (1-1000)</div>
+                                </div>
+                            </div>
+
+                            <div class="preference-section">
+                                <h6 class="text-warning">
+                                    <i class="fas fa-clock me-2"></i>
+                                    Time Penalties
+                                </h6>
+                                
+                                <div class="mb-3">
+                                    <label for="{{ form.early_morning_penalty.id }}" class="form-label">
+                                        Early Morning Penalty
+                                    </label>
+                                    {{ form.early_morning_penalty(class="form-control") }}
+                                    <div class="form-text">Points deducted per 8 AM class (0-200)</div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="{{ form.late_evening_penalty.id }}" class="form-label">
+                                        Late Evening Penalty
+                                    </label>
+                                    {{ form.late_evening_penalty(class="form-control") }}
+                                    <div class="form-text">Points deducted per class after 6 PM (0-100)</div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="{{ form.gap_penalty_per_hour.id }}" class="form-label">
+                                        Gap Penalty (per hour)
+                                    </label>
+                                    {{ form.gap_penalty_per_hour(class="form-control") }}
+                                    <div class="form-text">Points deducted per hour of gap (0-50)</div>
+                                </div>
+                            </div>
+
+                            <div class="preference-section">
+                                <h6 class="text-success">
+                                    <i class="fas fa-calendar-week me-2"></i>
+                                    Day Bonuses
+                                </h6>
+                                
+                                <div class="mb-3">
+                                    <label for="{{ form.three_day_bonus.id }}" class="form-label">
+                                        Three Day Bonus
+                                    </label>
+                                    {{ form.three_day_bonus(class="form-control") }}
+                                    <div class="form-text">Points added for 3-day schedules (0-500)</div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="{{ form.four_day_bonus.id }}" class="form-label">
+                                        Four Day Bonus
+                                    </label>
+                                    {{ form.four_day_bonus(class="form-control") }}
+                                    <div class="form-text">Points added for 4-day schedules (0-300)</div>
+                                </div>
+                            </div>
+
+                            <!-- Preset Buttons -->
+                            <div class="d-flex gap-2 mb-3">
+                                <button type="button" class="btn btn-outline-info btn-sm" onclick="setEarlyBirdPreset()">
+                                    <i class="fas fa-sun me-1"></i>Early Bird
+                                </button>
+                                <button type="button" class="btn btn-outline-warning btn-sm" onclick="setNightOwlPreset()">
+                                    <i class="fas fa-moon me-1"></i>Night Owl
+                                </button>
+                                <button type="button" class="btn btn-outline-success btn-sm" onclick="setCompactPreset()">
+                                    <i class="fas fa-compress me-1"></i>Compact
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center mt-4">
+                <div class="d-grid gap-2 d-md-block">
+                    {{ form.submit(class="btn btn-primary btn-lg px-5") }}
+                    <a href="{{ url_for('upload_file') }}" class="btn btn-outline-secondary btn-lg">
+                        <i class="fas fa-arrow-left me-2"></i>
+                        Upload Different File
+                    </a>
+                </div>
+            </div>
+        </form>
+
+        <!-- Available Subjects Summary -->
+        {% if available_subjects %}
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Available Subjects Summary
+                </h5>
+            </div>
+            <div class="card-body">
+                <p>Found <strong>{{ available_subjects|length }}</strong> subjects with the following sections:</p>
+                <div class="row">
+                    {% for code, sections in available_subjects.items() %}
+                        <div class="col-md-4 mb-2">
+                            <strong>{{ code }}:</strong> {{ sections|join(', ') }}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+// Subject selection functions
+function selectAllSubjects() {
+    const checkboxes = document.querySelectorAll('input[name="subjects"]');
+    checkboxes.forEach(cb => cb.checked = true);
+}
+
+function clearAllSubjects() {
+    const checkboxes = document.querySelectorAll('input[name="subjects"]');
+    checkboxes.forEach(cb => cb.checked = false);
+}
+
+// Preference presets
+function setEarlyBirdPreset() {
+    document.getElementById('base_score').value = 120;
+    document.getElementById('early_morning_penalty').value = 5;
+    document.getElementById('late_evening_penalty').value = 30;
+    document.getElementById('three_day_bonus').value = 80;
+    document.getElementById('four_day_bonus').value = 40;
+    document.getElementById('gap_penalty_per_hour').value = 8;
+}
+
+function setNightOwlPreset() {
+    document.getElementById('base_score').value = 100;
+    document.getElementById('early_morning_penalty').value = 50;
+    document.getElementById('late_evening_penalty').value = 5;
+    document.getElementById('three_day_bonus').value = 60;
+    document.getElementById('four_day_bonus').value = 25;
+    document.getElementById('gap_penalty_per_hour').value = 3;
+}
+
+function setCompactPreset() {
+    document.getElementById('base_score').value = 150;
+    document.getElementById('early_morning_penalty').value = 10;
+    document.getElementById('late_evening_penalty').value = 10;
+    document.getElementById('three_day_bonus').value = 100;
+    document.getElementById('four_day_bonus').value = 50;
+    document.getElementById('gap_penalty_per_hour').value = 15;
+}
+
+// Form validation
+document.querySelector('form').addEventListener('submit', function(e) {
+    const selectedSubjects = document.querySelectorAll('input[name="subjects"]:checked');
+    if (selectedSubjects.length === 0) {
+        e.preventDefault();
+        alert('Please select at least one subject.');
+        return false;
+    }
+});
+</script>
+{% endblock %}
+{% endblock %}

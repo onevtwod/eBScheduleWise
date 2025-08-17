@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Timetable Optimizer{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <!-- Hero Section -->
+        <div class="text-center mb-5">
+            <h1 class="display-4 mb-3">
+                <i class="fas fa-calendar-alt text-primary me-3"></i>
+                Timetable Optimizer
+            </h1>
+            <p class="lead">
+                Upload your Excel timetable file and get optimized class schedules 
+                tailored to your preferences.
+            </p>
+        </div>
+
+        <!-- Features Cards -->
+        <div class="row mb-5">
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-file-excel fa-3x text-success mb-3"></i>
+                        <h5 class="card-title">Excel Upload</h5>
+                        <p class="card-text">
+                            Upload your timetable data in Excel format. 
+                            Supports various Excel layouts and formats.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-cogs fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Smart Optimization</h5>
+                        <p class="card-text">
+                            Advanced algorithms consider multiple factors like 
+                            gaps, early classes, and day distribution.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-sliders-h fa-3x text-warning mb-3"></i>
+                        <h5 class="card-title">Custom Preferences</h5>
+                        <p class="card-text">
+                            Customize scoring preferences to match your 
+                            personal schedule preferences.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Getting Started -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="mb-0">
+                    <i class="fas fa-rocket me-2"></i>
+                    Getting Started
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Step 1: Prepare Your Data</h5>
+                        <p>
+                            Your Excel file should contain columns for:
+                        </p>
+                        <ul>
+                            <li>Subject Code</li>
+                            <li>Subject Name</li>
+                            <li>Section</li>
+                            <li>Day</li>
+                            <li>Start Time</li>
+                            <li>End Time</li>
+                            <li>Venue (optional)</li>
+                        </ul>
+                        <a href="{{ url_for('download_sample') }}" class="btn btn-outline-primary">
+                            <i class="fas fa-download me-2"></i>
+                            Download Sample File
+                        </a>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <h5>Step 2: Upload & Optimize</h5>
+                        <ol>
+                            <li>Upload your Excel file</li>
+                            <li>Select subjects you want to take</li>
+                            <li>Adjust preferences (optional)</li>
+                            <li>Get optimized recommendations</li>
+                        </ol>
+                        <a href="{{ url_for('upload_file') }}" class="btn btn-primary">
+                            <i class="fas fa-upload me-2"></i>
+                            Start Optimizing
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Optimization Features -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <h3 class="text-center mb-4">Optimization Features</h3>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-clock text-info me-2"></i>
+                            Time Optimization
+                        </h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Minimize gaps between classes</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Avoid early morning classes</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Reduce late evening classes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-calendar-week text-success me-2"></i>
+                            Schedule Optimization
+                        </h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Prefer compact schedules</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Maximize free days</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Balance workload distribution</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="text-center mt-5">
+            <div class="card bg-primary text-white">
+                <div class="card-body">
+                    <h4 class="card-title">Ready to Optimize Your Schedule?</h4>
+                    <p class="card-text">
+                        Upload your timetable file and discover the best possible class combinations.
+                    </p>
+                    <a href="{{ url_for('upload_file') }}" class="btn btn-light btn-lg">
+                        <i class="fas fa-upload me-2"></i>
+                        Get Started Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

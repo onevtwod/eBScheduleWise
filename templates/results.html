@@ -1,0 +1,273 @@
+{% extends "base.html" %}
+
+{% block title %}Optimization Results - Timetable Optimizer{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <!-- Page Header -->
+        <div class="text-center mb-4">
+            <h2>
+                <i class="fas fa-chart-line text-success me-2"></i>
+                Optimization Results
+            </h2>
+            <p class="text-muted">
+                Here are your optimized timetable recommendations based on your preferences.
+            </p>
+        </div>
+
+        <!-- Summary Statistics -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-calculator fa-2x text-primary mb-2"></i>
+                        <h4 class="card-title">{{ results.total_combinations }}</h4>
+                        <p class="card-text">Total Combinations</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
+                        <h4 class="card-title">{{ results.valid_timetables }}</h4>
+                        <p class="card-text">Valid Timetables</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-percentage fa-2x text-info mb-2"></i>
+                        <h4 class="card-title">{{ "%.1f"|format(results.success_rate) }}%</h4>
+                        <p class="card-text">Success Rate</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-trophy fa-2x text-warning mb-2"></i>
+                        <h4 class="card-title">{{ results.best_score }}</h4>
+                        <p class="card-text">Best Score</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selected Subjects and Preferences -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-list me-2"></i>
+                            Selected Subjects
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% for subject in selected_subjects %}
+                            <span class="badge bg-primary me-2 mb-2">{{ subject }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-sliders-h me-2"></i>
+                            Applied Preferences
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <small>
+                            <strong>Base Score:</strong> {{ preferences.base_score }} |
+                            <strong>Early Penalty:</strong> {{ preferences.early_morning_penalty }} |
+                            <strong>3-Day Bonus:</strong> {{ preferences.three_day_bonus }} |
+                            <strong>Gap Penalty:</strong> {{ preferences.gap_penalty_per_hour }}
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations -->
+        {% if results.recommendations %}
+            <h3 class="mb-4">
+                <i class="fas fa-star text-warning me-2"></i>
+                Top {{ results.recommendations|length }} Recommendations
+            </h3>
+
+            {% for rec in results.recommendations %}
+                <div class="card schedule-card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-medal text-warning me-2"></i>
+                            Recommendation #{{ rec.rank }}
+                        </h5>
+                        <span class="badge bg-success score-badge">Score: {{ rec.score }}</span>
+                    </div>
+                    <div class="card-body">
+                        <!-- Quick Stats -->
+                        <div class="row mb-3">
+                            <div class="col-md-3">
+                                <small class="text-muted">Days Used:</small><br>
+                                <strong>{{ rec.days_used|length }} days</strong>
+                                <small class="text-muted d-block">{{ rec.days_used|join(', ') }}</small>
+                            </div>
+                            <div class="col-md-3">
+                                <small class="text-muted">Total Hours:</small><br>
+                                <strong>{{ rec.total_hours }} hours</strong>
+                            </div>
+                            <div class="col-md-3">
+                                <small class="text-muted">Early Classes:</small><br>
+                                <strong>{{ rec.early_morning_classes }}</strong>
+                            </div>
+                            <div class="col-md-3">
+                                <small class="text-muted">Late Classes:</small><br>
+                                <strong>{{ rec.late_evening_classes }}</strong>
+                            </div>
+                        </div>
+
+                        <!-- Schedule Grid -->
+                        <div class="row">
+                            {% for day in ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] %}
+                                {% if day in rec.schedule %}
+                                    <div class="col-lg-4 col-md-6 mb-3">
+                                        <div class="card">
+                                            <div class="day-header">
+                                                <i class="fas fa-calendar-day me-2"></i>
+                                                {{ day }}
+                                            </div>
+                                            {% for class in rec.schedule[day] %}
+                                                <div class="class-item">
+                                                    <div class="d-flex justify-content-between align-items-start">
+                                                        <div>
+                                                            <strong>{{ class.time }}</strong><br>
+                                                            <span class="text-primary">{{ class.subject }}</span>
+                                                            <small class="text-muted">({{ class.section }})</small><br>
+                                                            <small class="text-muted">
+                                                                <i class="fas fa-map-marker-alt me-1"></i>
+                                                                {{ class.venue }}
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+
+                        <!-- Score Breakdown -->
+                        <div class="mt-3">
+                            <button class="btn btn-outline-info btn-sm" type="button" 
+                                    data-bs-toggle="collapse" 
+                                    data-bs-target="#scoreBreakdown{{ rec.rank }}" 
+                                    aria-expanded="false">
+                                <i class="fas fa-chart-bar me-2"></i>
+                                View Score Breakdown
+                            </button>
+                            
+                            <div class="collapse mt-3" id="scoreBreakdown{{ rec.rank }}">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h6>Score Calculation:</h6>
+                                        <ul class="list-unstyled mb-0">
+                                            <li><strong>Base Score:</strong> +{{ rec.score_breakdown.base_score }}</li>
+                                            <li><strong>Early Morning Penalty:</strong> -{{ rec.score_breakdown.early_morning_penalty }}</li>
+                                            <li><strong>Day Span Bonus:</strong> +{{ rec.score_breakdown.day_span_bonus }}</li>
+                                            <li><strong>Gap Penalty:</strong> -{{ rec.score_breakdown.gap_penalty }}</li>
+                                            <li><strong>Late Evening Penalty:</strong> -{{ rec.score_breakdown.late_evening_penalty }}</li>
+                                            <hr>
+                                            <li><strong>Final Score:</strong> {{ rec.score_breakdown.final_score }}</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-warning text-center">
+                <i class="fas fa-exclamation-triangle fa-2x mb-3"></i>
+                <h4>No Valid Timetables Found</h4>
+                <p>
+                    Unfortunately, no valid timetable combinations were found for your selected subjects.
+                    This might be due to scheduling conflicts between the selected courses.
+                </p>
+                <p>
+                    <strong>Suggestions:</strong>
+                </p>
+                <ul class="list-unstyled">
+                    <li>• Try selecting fewer subjects</li>
+                    <li>• Check if the subjects have alternative sections</li>
+                    <li>• Review the uploaded timetable data for conflicts</li>
+                </ul>
+            </div>
+        {% endif %}
+
+        <!-- Action Buttons -->
+        <div class="text-center mt-4">
+            <div class="d-grid gap-2 d-md-block">
+                <a href="{{ url_for('optimize') }}" class="btn btn-primary">
+                    <i class="fas fa-redo me-2"></i>
+                    Try Different Subjects
+                </a>
+                <a href="{{ url_for('upload_file') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-upload me-2"></i>
+                    Upload New File
+                </a>
+                <button class="btn btn-outline-info" onclick="window.print()">
+                    <i class="fas fa-print me-2"></i>
+                    Print Results
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_css %}
+<style>
+@media print {
+    .btn, .navbar, .footer {
+        display: none !important;
+    }
+    .card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Add some interactivity for better UX
+document.addEventListener('DOMContentLoaded', function() {
+    // Highlight best recommendation
+    const firstCard = document.querySelector('.schedule-card');
+    if (firstCard) {
+        firstCard.style.border = '2px solid #28a745';
+        firstCard.style.boxShadow = '0 4px 8px rgba(40, 167, 69, 0.2)';
+    }
+    
+    // Add tooltips for score elements
+    const scoreElements = document.querySelectorAll('.score-badge');
+    scoreElements.forEach(element => {
+        element.title = 'Higher scores indicate better matches to your preferences';
+    });
+});
+
+// Function to export results (could be extended)
+function exportResults() {
+    // This could be extended to export to PDF or other formats
+    window.print();
+}
+</script>
+{% endblock %}
+{% endblock %}
